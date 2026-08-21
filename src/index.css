@@ -1,0 +1,286 @@
+/* ==========================================================================
+   QIVANTA AI - ULTRA-LUXURIOUS CYBER SAAS DESIGN SYSTEM
+   Featuring ambient glassmorphic halos, neon text glow, spring micro-animations,
+   and Apple / Linear / Vercel level visual craftsmanship.
+   ========================================================================== */
+
+:root {
+  /* Spacing Tokens */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-80: 80px;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-card: 18px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+
+  /* Color Palette Shortcuts */
+  --primary: #38BDF8;
+  --secondary: #A855F7;
+  --success: #22C55E;
+  --warning: #FACC15;
+
+  /* Ultra Dark Deep Backgrounds */
+  --bg-deep: #030408;
+  --bg-main: #060810;
+  --bg-sidebar: #04050A;
+  --bg-card: rgba(12, 16, 26, 0.82);
+  --bg-card-hover: rgba(18, 24, 40, 0.92);
+
+  /* Neon Brand Accents */
+  --cyan-neon: #22D3EE;
+  --cyan-bright: #38BDF8;
+  --cyan-glow: rgba(34, 211, 238, 0.4);
+  --purple-neon: #C084FC;
+  --purple-glow: rgba(168, 85, 247, 0.35);
+  
+  /* Coral Gradient Primary Button */
+  --coral-btn: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+  --coral-glow: 0 8px 30px rgba(255, 107, 107, 0.45);
+
+  /* Text Hierarchy */
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+  --text-cyan: #38BDF8;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-glow: rgba(34, 211, 238, 0.45);
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Easing */
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan-neon);
+}
+
+/* Form Inputs */
+.q-input {
+  width: 100%;
+  height: 46px;
+  background: rgba(5, 7, 10, 0.85);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-input);
+  color: var(--text-primary);
+  padding: 0 18px;
+  font-size: 14px;
+  outline: none;
+  transition: all 150ms var(--ease-apple);
+}
+.q-input:focus {
+  border-color: var(--cyan-neon);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+}
+
+/* Master Glassmorphic Card System */
+.q-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8);
+  transition: transform 250ms var(--ease-apple), box-shadow 250ms var(--ease-apple), border-color 250ms var(--ease-apple);
+}
+
+.q-card-interactive {
+  cursor: pointer;
+}
+.q-card-interactive:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px -10px rgba(34, 211, 238, 0.2);
+}
+
+/* Cyber Scanline Laser Overlay Animation */
+.q-scanline-laser {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #22D3EE 50%, transparent 100%);
+  box-shadow: 0 0 15px #22D3EE, 0 0 30px #22D3EE;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: cyberScanlineMove 3s linear infinite;
+  z-index: 10;
+}
+
+@keyframes cyberScanlineMove {
+  0% { top: 0%; opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { top: 98%; opacity: 0.3; }
+}
+
+/* Target Viewfinder Brackets */
+.q-target-reticle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 10;
+}
+.q-target-tl { top: 16px; left: 16px; border-top: 2px solid #22D3EE; border-left: 2px solid #22D3EE; }
+.q-target-tr { top: 16px; right: 16px; border-top: 2px solid #22D3EE; border-right: 2px solid #22D3EE; }
+.q-target-bl { bottom: 16px; left: 16px; border-bottom: 2px solid #22D3EE; border-left: 2px solid #22D3EE; }
+.q-target-br { bottom: 16px; right: 16px; border-bottom: 2px solid #22D3EE; border-right: 2px solid #22D3EE; }
+
+/* Primary Coral Button */
+.q-btn-coral {
+  background: var(--coral-btn);
+  color: #030408;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--coral-glow);
+  transition: all 200ms var(--ease-apple);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.q-btn-coral:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(255, 107, 107, 0.6);
+  filter: brightness(1.08);
+}
+.q-btn-coral:active {
+  transform: translateY(0);
+}
+
+/* Dark Outline Button */
+.q-btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: all 200ms var(--ease-apple);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.q-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--cyan-neon);
+  color: var(--cyan-neon);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+}
+
+/* Red Sign Out Button */
+.q-btn-signout {
+  width: 100%;
+  height: 40px;
+  background: #250B10;
+  border: 1px solid #631B26;
+  color: #EF4444;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.q-btn-signout:hover {
+  background: #3B1019;
+  border-color: #EF4444;
+  color: #FFF;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.4);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-info {
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--cyan-neon);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+.badge-success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22C55E;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Text Neon Glow Effects */
+.text-glow-cyan {
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+}
+.text-glow-purple {
+  text-shadow: 0 0 20px rgba(192, 132, 252, 0.5);
+}
+
+/* Animations */
+.animate-fade-in {
+  animation: qivantaFadeIn 350ms var(--ease-apple) forwards;
+}
+@keyframes qivantaFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
