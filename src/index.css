@@ -284,3 +284,130 @@ html, body {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 1024px) {
+  /* Collapse main layouts */
+  .layout-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .sidebar {
+    display: none !important;
+  }
+  
+  /* Convert multi-column grids to single or double */
+  .q-grid-hero,
+  [style*='1.2fr'], 
+  [style*='1.4fr'] {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  
+  [style*='repeat(4, 1fr)'] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  [style*='repeat(3, 1fr)'] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Fix padding and typography */
+  [style*='padding: 40px'] {
+    padding: 20px !important;
+  }
+  
+  /* Mobile Typography */
+  h2 { font-size: clamp(28px, 6vw, 48px) !important; }
+  h1 { font-size: clamp(24px, 5vw, 36px) !important; }
+}
+
+@media (max-width: 640px) {
+  [style*='repeat(4, 1fr)'] {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Video container adjustments */
+  video {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100%;
+  }
+  canvas {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100%;
+  }
+  
+  .q-btn-coral, .q-btn-outline {
+    width: 100% !important;
+    justify-content: center;
+  }
+
+  /* App container layout fix */
+  .app-container {
+    flex-direction: column !important;
+    display: flex !important;
+  }
+}
+@media (max-width: 1024px) {
+  aside {
+    width: 100% !important;
+    height: auto !important;
+    min-height: unset !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 10px !important;
+  }
+  aside > div {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+  aside > div > button {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  aside > div:first-child {
+    display: none !important; /* Hide the logo section on mobile to save space */
+  }
+}
+@media (max-width: 1024px) {
+  #app-sidebar {
+    width: 100% !important;
+    height: auto !important;
+    min-height: unset !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    padding: 12px 16px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  #app-sidebar > div:first-child {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 16px !important;
+    overflow-x: auto !important;
+    width: 100% !important;
+  }
+  #app-sidebar > div:first-child > div:first-child {
+    display: none !important; /* Hide logo on mobile for nav space */
+  }
+  #app-sidebar nav {
+    flex-direction: row !important;
+    gap: 8px !important;
+    width: max-content !important;
+  }
+  #app-sidebar nav button {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+  #app-sidebar > div:last-child {
+    display: none !important; /* Hide user profile on mobile nav */
+  }
+}

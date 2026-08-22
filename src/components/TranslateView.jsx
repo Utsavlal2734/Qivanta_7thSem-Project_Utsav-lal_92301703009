@@ -60,7 +60,7 @@ export default function TranslateView({ userProfile = { name: 'Utsav' }, onToggl
   const [fps, setFps] = useState(60);
   const [latency, setLatency] = useState(14);
   const [copied, setCopied] = useState(false);
-  const [showCoordinatesPanel, setShowCoordinatesPanel] = useState(true);
+
 
   // Raw 21 Landmark Coordinates per hand
   const [handsLandmarksData, setHandsLandmarksData] = useState([]);
@@ -867,88 +867,6 @@ export default function TranslateView({ userProfile = { name: 'Utsav' }, onToggl
 
         </div>
 
-      </div>
-
-      {/* FEATURE 1: 21 LANDMARKS COORDINATE INSPECTION DRAWER FOR BOTH HANDS */}
-      <div className="q-card" style={{ padding: '24px', background: '#090B14', borderRadius: '18px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Eye size={18} color="#22D3EE" />
-            <span style={{ fontSize: '12px', color: '#22D3EE', fontFamily: 'var(--font-mono)', fontWeight: '700', letterSpacing: '0.08em' }}>
-              REAL-TIME 21 3D LANDMARK COORDINATES INSPECTOR (BOTH HANDS)
-            </span>
-            <span className="badge badge-info font-mono" style={{ fontSize: '10px' }}>
-              {totalLandmarksCount > 0 ? `${handsLandmarksData.length} Hand(s) / ${totalLandmarksCount} Points` : 'Waiting for hands...'}
-            </span>
-          </div>
-
-          <button
-            onClick={() => setShowCoordinatesPanel(!showCoordinatesPanel)}
-            className="q-btn-outline"
-            style={{ height: '32px', padding: '0 14px', fontSize: '11px' }}
-          >
-            {showCoordinatesPanel ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-            {showCoordinatesPanel ? 'Hide Coordinates' : 'Show 21 Coordinates'}
-          </button>
-        </div>
-
-        {showCoordinatesPanel && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {handsLandmarksData.length === 0 ? (
-              <div style={{
-                padding: '24px',
-                background: '#04050A',
-                borderRadius: '12px',
-                textAlign: 'center',
-                color: '#64748B',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '13px'
-              }}>
-                ✋ Raise your hand(s) in front of the camera to inspect 21 3D landmark coordinates ($x, y, z$) in real-time.
-              </div>
-            ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: handsLandmarksData.length >= 2 ? '1fr 1fr' : '1fr', gap: '20px' }}>
-                {handsLandmarksData.map((hData, hIdx) => (
-                  <div key={hIdx} style={{
-                    background: '#04050A',
-                    padding: '16px',
-                    borderRadius: '12px',
-                    border: '1px solid rgba(255, 255, 255, 0.08)'
-                  }}>
-                    <div style={{ fontSize: '13px', fontWeight: '800', color: '#38BDF8', fontFamily: 'var(--font-mono)', marginBottom: '12px' }}>
-                      ✋ Hand #{hIdx + 1}: {hData.label} (21 Landmarks)
-                    </div>
-
-                    <div style={{ maxHeight: '280px', overflowY: 'auto', paddingRight: '6px' }}>
-                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px', fontFamily: 'var(--font-mono)' }}>
-                        <thead>
-                          <tr style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.1)', color: '#64748B', textAlign: 'left' }}>
-                            <th style={{ padding: '6px 8px' }}>ID</th>
-                            <th style={{ padding: '6px 8px' }}>JOINT</th>
-                            <th style={{ padding: '6px 8px' }}>X</th>
-                            <th style={{ padding: '6px 8px' }}>Y</th>
-                            <th style={{ padding: '6px 8px' }}>Z (DEPTH)</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {hData.landmarks.map((lm, lmIdx) => (
-                            <tr key={lmIdx} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.04)', color: lmIdx % 4 === 0 ? '#FF007F' : '#22D3EE' }}>
-                              <td style={{ padding: '6px 8px', fontWeight: '700' }}>{lmIdx}</td>
-                              <td style={{ padding: '6px 8px' }}>{LANDMARK_NAMES[lmIdx] || `P_${lmIdx}`}</td>
-                              <td style={{ padding: '6px 8px' }}>{lm.x ? lm.x.toFixed(3) : '0.000'}</td>
-                              <td style={{ padding: '6px 8px' }}>{lm.y ? lm.y.toFixed(3) : '0.000'}</td>
-                              <td style={{ padding: '6px 8px', color: '#A855F7' }}>{lm.z ? lm.z.toFixed(3) : '0.000'}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       {/* BOTTOM SECTION: Gesture Sequence Timeline */}

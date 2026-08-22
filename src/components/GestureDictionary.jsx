@@ -139,7 +139,6 @@ export default function GestureDictionary({ currentDetectedGesture }) {
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
-                    <span style={{ fontSize: '38px' }}>{g.emoji}</span>
                     <h3 style={{ fontSize: '24px', fontWeight: '800', color: '#38BDF8', letterSpacing: '-0.01em' }}>
                       {g.name}
                     </h3>

@@ -229,14 +229,19 @@ export function classifyGesture(landmarks) {
     return { gesture: 'Up / One ☝️', confidence: 0.96, type: 'number', id: 9, fingersCount };
   }
 
-  // 19. Three (Thumb, Index, Middle extended, Ring & Pinky curled)
-  if (thumbExtended && indexExtended && middleExtended && ringCurled && pinkyCurled) {
-    return { gesture: 'Three 3️⃣', confidence: 0.94, type: 'number', id: 19, fingersCount };
+  // 19. Three (Thumb, Index, Middle extended OR Index, Middle, Ring extended)
+  const isThreeStandard = thumbExtended && indexExtended && middleExtended && ringCurled && pinkyCurled;
+  const isThreeAlternate = !thumbExtended && indexExtended && middleExtended && ringExtended && pinkyCurled;
+  
+  if (isThreeStandard || isThreeAlternate || fingersCount === 3) {
+    return { gesture: 'Three 3', confidence: 0.94, type: 'number', id: 19, fingersCount };
   }
 
-  // 20. Four (Index, Middle, Ring, Pinky extended, Thumb folded across palm)
-  if (!thumbExtended && indexExtended && middleExtended && ringExtended && pinkyExtended && thumbIndexDist < pinchThreshold * 0.8) {
-    return { gesture: 'Four 4️⃣', confidence: 0.93, type: 'number', id: 20, fingersCount };
+  // 20. Four (Index, Middle, Ring, Pinky extended, Thumb folded)
+  const isFourStandard = !thumbExtended && indexExtended && middleExtended && ringExtended && pinkyExtended;
+  
+  if (isFourStandard || fingersCount === 4) {
+    return { gesture: 'Four 4', confidence: 0.93, type: 'number', id: 20, fingersCount };
   }
 
   // Closed Fist -> OK 👌

@@ -50,7 +50,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-deep)', color: 'var(--text-primary)' }}>
+      <div className="app-container" style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-deep)', color: 'var(--text-primary)' }}>
         
         {/* Left Cyber Sidebar */}
         <Sidebar

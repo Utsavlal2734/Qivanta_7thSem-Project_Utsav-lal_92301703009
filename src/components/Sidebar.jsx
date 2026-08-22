@@ -14,7 +14,7 @@ export default function Sidebar({
   ];
 
   return (
-    <aside style={{
+    <aside id="app-sidebar" style={{
       width: '240px',
       background: 'var(--bg-sidebar)',
       borderRight: '1px solid var(--border-subtle)',
